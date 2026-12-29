@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة رحلتي نحو الإتقان | مدارس منارات الرياض</title>
+  <!-- خطوط Cairo و Tajawal العربية -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --navy: #1B1B6B;
+      --purple: #5E5CE6;
+      --bg: #F6F7FB;
+      --green: #16A34A;
+      --orange: #D97706;
+      --red: #DC2626;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Cairo', 'Tajawal', 'Tahoma', sans-serif;
+      background-color: var(--bg);
+      color: #1E293B;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* تنسيق الطباعة الرسمي للتقارير */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        font-size: 10.5pt;
+      }
+      .no-print { display: none !important; }
+      .print-only { display: block !important; }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1 !important;
+        break-inside: avoid;
+      }
+      header.site-header {
+        position: static !important;
+        box-shadow: none !important;
+        border-bottom: 2px solid #1B1B6B !important;
+        padding-bottom: 10px !important;
+      }
+      footer.site-footer {
+        position: static !important;
+        background: #F8FAFC !important;
+        color: #1B1B6B !important;
+        border-top: 2px solid #1B1B6B !important;
+        margin-top: 16px !important;
+      }
+      footer.site-footer p {
+        color: #1B1B6B !important;
+      }
+    }
+
+    .print-only { display: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- إشعار Toast أنيق (بديل alert) -->
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 hidden no-print">
+    <div id="toast-inner" class="px-5 py-3 rounded-2xl shadow-xl font-bold text-sm text-white bg-emerald-600 flex items-center gap-2">
+      <span id="toast-text">تم الحفظ بنجاح</span>
+    </div>
+  </div>
+
+  <!-- الترويسة الرسمية الثابتة -->
+  <header class="site-header bg-white border-b-2 border-[#1B1B6B]/10 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- يمين: شعار مدارس منارات الرياض -->
+      <button onclick="switchMainTab('search')" class="flex items-center gap-2.5 text-right hover:opacity-90 transition cursor-pointer">
+        <div class="w-12 h-12 rounded-2xl bg-[#1B1B6B] text-white flex items-center justify-center shadow-sm flex-shrink-0">
+          <svg viewBox="0 0 64 64" class="w-9 h-9" aria-hidden="true">
+            <path d="M32 5 L55 15 V32 C55 45 44 54 32 59 C20 54 9 45 9 32 V15 Z" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+            <rect x="27" y="27" width="10" height="22" rx="1.5" fill="#FFFFFF"/>
+            <path d="M23 27 L41 27 L37 21 L27 21 Z" fill="#FFFFFF"/>
+            <path d="M29 19 A4 4 0 1 1 35 19 A3 3 0 1 0 29 19 Z" fill="#FDE047"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="font-black text-[#1B1B6B] text-base sm:text-lg">منارات الرياض</div>
+          <div class="text-[10px] font-bold tracking-wider text-[#1B1B6B]/75 uppercase">manarat al-riyadh</div>
+        </div>
+      </button>
+
+      <!-- منتصف: اسم المنصة والشعار -->
+      <div class="text-center order-3 sm:order-2 w-full sm:w-auto">
+        <h1 class="text-lg sm:text-2xl font-black text-[#1B1B6B] leading-tight">
+          رحلتي نحو الإتقان
+        </h1>
+        <p class="text-xs font-bold text-[#5E5CE6]">
+          كل مهارة أتقنها، خطوة نحو التميز
+        </p>
+      </div>
+
+      <!-- يسار: شعار شركة معارف + زر دخول المعلمة/المشرفة -->
+      <div class="order-2 sm:order-3 flex items-center gap-2.5">
+        <button id="auth-btn" onclick="handleAuthButtonClick()" class="no-print px-3.5 py-2 rounded-2xl bg-[#5E5CE6] hover:bg-indigo-600 text-white font-black text-xs shadow-sm transition cursor-pointer">
+          🔐 دخول المعلمة / المشرفة
+        </button>
+        <div class="bg-[#0E0E1A] px-3.5 py-2 rounded-2xl shadow-sm text-center leading-none">
+          <div class="text-[#7C7AFF] font-black text-base tracking-tight">معارف</div>
+          <div class="text-[#A5A3FF] font-bold text-[10px] tracking-widest uppercase">maarif</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- شريط حالة الوضع الحالي -->
+    <div id="mode-banner" class="no-print bg-emerald-50 border-t border-emerald-200 px-4 py-1.5">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+        <span id="mode-banner-text" class="text-emerald-800">
+          👁️ وضع الأمهات وولي الأمر (عرض وبحث وطباعة فقط — لا يمكن التعديل أو الحذف)
+        </span>
+        <button id="logout-btn" onclick="logoutStaff()" class="hidden text-rose-600 hover:underline font-black cursor-pointer">
+          تسجيل الخروج والعودة لوضع الأمهات
+        </button>
+      </div>
+    </div>
+
+    <!-- شريط التبويب العلوي -->
+    <nav class="bg-[#F8F9FC] border-t border-[#1B1B6B]/10 no-print">
+      <div class="max-w-7xl mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto">
+        <button onclick="switchMainTab('search')" data-tab="search" class="main-tab whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer bg-[#1B1B6B] text-white shadow-sm">
+          🔍 بحث الطالبات
+        </button>
+        <button onclick="switchMainTab('reports')" data-tab="reports" id="nav-reports" class="main-tab hidden whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-white text-slate-700 border border-slate-200 hover:border-[#5E5CE6]">
+          📊 تقرير الفصول والمقارنة
+        </button>
+        <button onclick="switchMainTab('settings')" data-tab="settings" id="nav-settings" class="main-tab hidden whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-white text-slate-700 border border-slate-200 hover:border-[#5E5CE6]">
+          ⚙️ إدارة الفصول والنسخ الاحتياطي
+        </button>
+        <button onclick="switchMainTab('about')" data-tab="about" class="main-tab whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-white text-slate-700 border border-slate-200 hover:border-[#5E5CE6]">
+          ℹ️ عن المنصة والحقوق
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- ==================== 1. تبويب بحث الطالبات ==================== -->
+    <section id="tab-view-search" class="main-view fade-in space-y-6">
+      <!-- بطاقة البحث الفوري -->
+      <div class="bg-gradient-to-l from-[#1B1B6B] via-[#2B2B85] to-[#5E5CE6] rounded-3xl p-6 sm:p-8 text-white shadow-lg">
+        <div class="max-w-2xl mx-auto text-center space-y-4">
+          <span class="inline-block px-4 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-bold">
+            مدارس منارات الرياض • الصفوف الأولية (17 فصلاً)
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black">اكتبي اسم الطالبة لفتح ملفها فوراً</h2>
+          <div class="relative">
+            <input
+              id="search-input"
+              type="text"
+              autocomplete="off"
+              oninput="renderStudentList()"
+              placeholder="اكتبي اسم الطالبة للبحث عن نتيجتها..."
+              class="w-full py-4 pr-12 pl-4 rounded-2xl bg-white text-[#1B1B6B] placeholder-slate-400 font-bold text-base sm:text-lg shadow-xl outline-none focus:ring-4 focus:ring-[#FDE047]/60"
+            />
+            <svg class="w-6 h-6 text-[#5E5CE6] absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- تصفية حسب الفصل + زر إضافة طالبة (يظهر للمعلمة والمشرفة فقط) -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2 flex-wrap">
+          <label for="class-filter-select" class="text-sm font-black text-[#1B1B6B]">الفصل:</label>
+          <select id="class-filter-select" onchange="setClassFilter(this.value)" class="px-4 py-2 rounded-xl border border-slate-300 bg-white font-bold text-sm text-[#1B1B6B] outline-none focus:border-[#5E5CE6]"></select>
+        </div>
+
+        <button
+          id="btn-add-student"
+          onclick="openAddModal()"
+          class="hidden px-5 py-2.5 rounded-2xl bg-[#5E5CE6] hover:bg-indigo-600 text-white font-black text-sm shadow-md transition flex items-center gap-2 cursor-pointer"
+        >
+          <span>+ إضافة طالبة جديدة</span>
+        </button>
+      </div>
+
+      <!-- شبكة بطاقات الطالبات -->
+      <div id="students-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <!-- حالة عدم وجود نتائج / الرسالة التوجيهية للأمهات -->
+      <div id="no-results" class="hidden bg-white rounded-3xl p-10 text-center border border-slate-200 space-y-2">
+        <div id="no-results-icon" class="text-4xl">📋</div>
+        <h3 id="no-results-title" class="text-lg font-black text-[#1B1B6B]">لا توجد طالبات مسجلات حالياً</h3>
+        <p id="no-results-desc" class="text-sm text-slate-500 font-semibold">يمكن للمعلمة أو المشرفة الدخول برمزها السري لإضافة الطالبات.</p>
+      </div>
+    </section>
+
+    <!-- ==================== 2. صفحة ملف الطالبة ==================== -->
+    <section id="view-profile" class="hidden fade-in space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 no-print">
+        <button onclick="backToSearch()" class="px-4 py-2.5 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200 text-[#1B1B6B] font-extrabold text-sm shadow-sm transition cursor-pointer">
+          ← العودة لقائمة الطالبات
+        </button>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-edit-student" onclick="openEditModal()" class="hidden px-4 py-2.5 rounded-2xl bg-indigo-50 hover:bg-indigo-100 text-[#5E5CE6] border border-indigo-200 font-bold text-sm transition cursor-pointer">
+            ✏️ تعديل البيانات
+          </button>
+          <button id="btn-delete-student" onclick="askDeleteStudent()" class="hidden px-4 py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 font-bold text-sm transition cursor-pointer">
+            🗑️ حذف الطالبة
+          </button>
+          <button onclick="window.print()" class="px-5 py-2.5 rounded-2xl bg-[#1B1B6B] hover:bg-indigo-900 text-white font-black text-sm shadow-md transition cursor-pointer">
+            🖨️ طباعة تقرير الطالبة (PDF)
+          </button>
+        </div>
+      </div>
+
+      <div class="print-only text-center border-b border-slate-300 pb-3 mb-4">
+        <h2 class="text-xl font-black text-[#1B1B6B]">التقرير الفردي لإتقان المهارات - الصفوف الأولية</h2>
+      </div>
+
+      <div id="profile-header" class="print-card bg-white rounded-3xl p-6 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-4"></div>
+
+      <!-- مهارات مادة لغتي -->
+      <div class="print-card bg-white rounded-3xl p-6 shadow-sm border border-slate-200 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <h3 class="text-xl font-black text-[#1B1B6B]">📖 مهارات مادة لغتي</h3>
+            <p class="staff-only-hint hidden text-xs font-bold text-slate-500 no-print">انقري على حالة أي مهارة لتبديلها (متقنة ← تحتاج تعزيز ← قيد التدريب)</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="loghati-summary-badge" class="px-3.5 py-1.5 rounded-xl bg-indigo-50 text-[#5E5CE6] font-black text-sm"></span>
+            <button id="btn-add-loghati-skill" onclick="openAddSkillModal('loghati')" class="hidden no-print px-3 py-1.5 rounded-xl bg-[#5E5CE6] hover:bg-indigo-600 text-white text-xs font-bold cursor-pointer">+ مهارة</button>
+          </div>
+        </div>
+        <div id="loghati-skills-container" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+      </div>
+
+      <!-- مهارات مادة القرآن الكريم -->
+      <div class="print-card bg-white rounded-3xl p-6 shadow-sm border border-slate-200 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <h3 class="text-xl font-black text-[#1B1B6B]">🕌 مهارات مادة القرآن الكريم</h3>
+            <p class="staff-only-hint hidden text-xs font-bold text-slate-500 no-print">انقري على حالة أي مهارة لتبديلها وحفظها تلقائياً</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="quran-summary-badge" class="px-3.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 font-black text-sm"></span>
+            <button id="btn-add-quran-skill" onclick="openAddSkillModal('quran')" class="hidden no-print px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">+ مهارة</button>
+          </div>
+        </div>
+        <div id="quran-skills-container" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+      </div>
+
+      <!-- الرسم البياني لتطور المستوى -->
+      <div class="print-card bg-white rounded-3xl p-6 shadow-sm border border-slate-200 space-y-5">
+        <div class="border-b border-slate-100 pb-3">
+          <h3 class="text-xl font-black text-[#1B1B6B]">📈 تطور مستوى الطالبة بين التقييمات</h3>
+          <p class="text-xs font-bold text-slate-500">مقارنة بين التقييم الأول والثاني والثالث</p>
+        </div>
+
+        <div id="progress-chart" class="grid grid-cols-3 gap-4 sm:gap-10 items-end h-52 pt-8 pb-3 px-4 sm:px-10 border-b-2 border-slate-200 bg-[#F8F9FC] rounded-2xl"></div>
+
+        <div id="scores-editor" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-4 no-print">
+          <div class="p-3.5 rounded-2xl bg-[#F8F9FC] border border-slate-200">
+            <label for="score-1" class="block text-xs font-black text-[#1B1B6B] mb-1.5">التقييم الأول (%)</label>
+            <input id="score-1" type="number" min="0" max="100" oninput="updateAssessmentScore(0, this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-black text-[#1B1B6B] text-center outline-none focus:border-[#5E5CE6]" />
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[#F8F9FC] border border-slate-200">
+            <label for="score-2" class="block text-xs font-black text-[#1B1B6B] mb-1.5">التقييم الثاني (%)</label>
+            <input id="score-2" type="number" min="0" max="100" oninput="updateAssessmentScore(1, this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-black text-[#1B1B6B] text-center outline-none focus:border-[#5E5CE6]" />
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[#F8F9FC] border border-slate-200">
+            <label for="score-3" class="block text-xs font-black text-[#1B1B6B] mb-1.5">التقييم الثالث (%)</label>
+            <input id="score-3" type="number" min="0" max="100" oninput="updateAssessmentScore(2, this.value)" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-black text-[#1B1B6B] text-center outline-none focus:border-[#5E5CE6]" />
+          </div>
+        </div>
+      </div>
+
+      <!-- ملاحظات المعلمة والتوصيات المنزلية -->
+      <div class="print-card bg-white rounded-3xl p-6 shadow-sm border border-slate-200 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-xl font-black text-[#1B1B6B]">📝 ملاحظات المعلمة والتوصيات المنزلية</h3>
+          <button id="btn-save-notes" onclick="saveNotesManually()" class="hidden no-print px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition cursor-pointer">
+            💾 حفظ الملاحظات
+          </button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="space-y-1.5">
+            <label for="teacher-notes" class="block text-sm font-black text-[#1B1B6B]">ملاحظات المعلمة:</label>
+            <textarea id="teacher-notes" rows="4" oninput="autoSaveNotes()" placeholder="لا توجد ملاحظات مسجلة حالياً" class="w-full p-3.5 rounded-2xl border border-slate-200 bg-[#F8F9FC] text-sm font-semibold text-slate-800 outline-none focus:border-[#5E5CE6] focus:bg-white transition"></textarea>
+          </div>
+          <div class="space-y-1.5">
+            <label for="home-recommendations" class="block text-sm font-black text-emerald-700">التوصيات المنزلية:</label>
+            <textarea id="home-recommendations" rows="4" oninput="autoSaveNotes()" placeholder="لا توجد توصيات مسجلة حالياً" class="w-full p-3.5 rounded-2xl border border-slate-200 bg-[#F8F9FC] text-sm font-semibold text-slate-800 outline-none focus:border-emerald-500 focus:bg-white transition"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. تبويب تقرير الفصول والمقارنة ==================== -->
+    <section id="tab-view-reports" class="main-view hidden fade-in space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 no-print">
+        <div>
+          <h2 class="text-2xl font-black text-[#1B1B6B]">📊 تقرير الفصول والمقارنة الجماعية</h2>
+          <p class="text-sm font-semibold text-slate-600">مؤشرات الأداء حسب صلاحية المستخدم الحالي</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="exportToCSV()" class="px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm shadow cursor-pointer">
+            📥 تصدير CSV (Excel)
+          </button>
+          <button onclick="window.print()" class="px-5 py-2.5 rounded-2xl bg-[#1B1B6B] hover:bg-indigo-900 text-white font-black text-sm shadow cursor-pointer">
+            🖨️ طباعة التقرير الجماعي
+          </button>
+        </div>
+      </div>
+
+      <div id="kpi-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+      <div class="print-card bg-white rounded-3xl p-6 shadow-sm border border-slate-200 space-y-4">
+        <h3 class="text-lg font-black text-[#1B1B6B]">⚠️ الطالبات المحتاجات إلى دعم وتعزيز (أقل من 80%)</h3>
+        <div id="support-list" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. تبويب إدارة الفصول والنسخ الاحتياطي (للمشرفة فقط) ==================== -->
+    <section id="tab-view-settings" class="main-view hidden fade-in space-y-6">
+      <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-2xl font-black text-[#1B1B6B]">🏫 توزيع الفصول الـ 17 والمعلمات</h2>
+            <p class="text-sm font-semibold text-slate-600">صلاحية كاملة للمشرفة أ. ناضا القحطاني</p>
+          </div>
+        </div>
+        <div id="classes-management-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+
+      <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 space-y-5">
+        <div>
+          <h2 class="text-2xl font-black text-[#1B1B6B]">⚙️ النسخ الاحتياطي واستعادة البيانات</h2>
+          <p class="text-sm font-semibold text-slate-600">تُحفظ البيانات تلقائياً في المتصفح (localStorage). يمكنك تحميل نسخة احتياطية في أي وقت.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <button onclick="downloadBackupJSON()" class="p-5 rounded-2xl bg-[#1B1B6B] hover:bg-indigo-900 text-white font-black text-sm shadow transition flex flex-col items-center gap-2 cursor-pointer">
+            <span class="text-2xl">💾</span>
+            <span>تحميل نسخة احتياطية (JSON)</span>
+          </button>
+
+          <label class="p-5 rounded-2xl bg-[#5E5CE6] hover:bg-indigo-600 text-white font-black text-sm shadow transition flex flex-col items-center gap-2 cursor-pointer text-center">
+            <span class="text-2xl">📂</span>
+            <span>استعادة نسخة احتياطية</span>
+            <input type="file" accept="application/json" onchange="restoreBackupJSON(event)" class="hidden" />
+          </label>
+
+          <button onclick="askClearAll()" class="p-5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 border-2 border-rose-200 font-black text-sm transition flex flex-col items-center gap-2 cursor-pointer">
+            <span class="text-2xl">🗑️</span>
+            <span>تفريغ جميع الطالبات</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. تبويب عن المنصة والحقوق ==================== -->
+    <section id="tab-view-about" class="main-view hidden fade-in">
+      <div class="max-w-4xl mx-auto bg-white rounded-3xl p-8 sm:p-10 shadow-sm border border-slate-200 text-center space-y-6">
+        <div class="flex items-center justify-center gap-6 sm:gap-12 flex-wrap">
+          <div class="flex items-center gap-3">
+            <div class="w-14 h-14 rounded-2xl bg-[#1B1B6B] text-white flex items-center justify-center">
+              <svg viewBox="0 0 64 64" class="w-10 h-10"><path d="M32 5 L55 15 V32 C55 45 44 54 32 59 C20 54 9 45 9 32 V15 Z" fill="none" stroke="#FFFFFF" stroke-width="3"/><rect x="27" y="27" width="10" height="22" rx="1.5" fill="#FFFFFF"/><path d="M23 27 L41 27 L37 21 L27 21 Z" fill="#FFFFFF"/><path d="M29 19 A4 4 0 1 1 35 19 A3 3 0 1 0 29 19 Z" fill="#FDE047"/></svg>
+            </div>
+            <div class="text-right leading-tight">
+              <div class="font-black text-[#1B1B6B] text-xl">منارات الرياض</div>
+              <div class="text-xs font-bold text-slate-500 uppercase">manarat al-riyadh</div>
+            </div>
+          </div>
+          <div class="h-10 w-px bg-slate-200 hidden sm:block"></div>
+          <div class="bg-[#0E0E1A] px-5 py-2.5 rounded-2xl text-center leading-none">
+            <div class="text-[#7C7AFF] font-black text-xl">معارف</div>
+            <div class="text-[#A5A3FF] font-bold text-xs tracking-widest uppercase">maarif</div>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <span class="inline-block px-4 py-1 rounded-full bg-[#5E5CE6]/10 text-[#5E5CE6] font-extrabold text-sm">
+            وثيقة الهوية وحقوق الإعداد والاعتماد
+          </span>
+          <h2 class="text-3xl font-black text-[#1B1B6B]">منصة «رحلتي نحو الإتقان»</h2>
+          <p class="text-slate-600 font-semibold max-w-2xl mx-auto leading-relaxed">
+            منصة تعليمية تفاعلية مخصصة للصفوف الأولية في مدارس منارات الرياض، تهدف إلى قياس إتقان المهارات الأساسية في مادتي لغتي والقرآن الكريم ومتابعة تطور الطالبات بشراكة فاعلة مع الأسرة.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-right pt-2">
+          <div class="bg-[#F8F9FC] rounded-2xl p-6 border border-[#1B1B6B]/10">
+            <div class="text-xs font-bold text-[#5E5CE6] mb-1">إعداد الفكرة والتصور التعليمي وتطوير المنصة</div>
+            <div class="text-xl font-black text-[#1B1B6B]">مشرفة الصفوف الأولية</div>
+            <div class="text-lg font-extrabold text-slate-700 mt-1">ناضا القحطاني</div>
+          </div>
+          <div class="bg-[#F8F9FC] rounded-2xl p-6 border border-[#1B1B6B]/10">
+            <div class="text-xs font-bold text-emerald-600 mb-1">الاعتماد الإداري</div>
+            <div class="text-xl font-black text-[#1B1B6B]">مديرة الأكاديمية للأقسام الوطنية</div>
+            <div class="text-lg font-extrabold text-slate-700 mt-1">فادية الزغيبي</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- التذييل الرسمي الثابت -->
+  <footer class="site-footer bg-[#1B1B6B] text-white mt-auto border-t-4 border-[#5E5CE6]">
+    <div class="max-w-7xl mx-auto px-4 py-5 text-center space-y-1">
+      <p class="text-xs sm:text-sm font-bold text-white/95">
+        إعداد وتطوير: مشرفة الصفوف الأولية ناضا القحطاني | اعتماد: مديرة الأكاديمية للأقسام الوطنية فادية الزغيبي
+      </p>
+      <p class="text-[11px] sm:text-xs font-semibold text-white/75">
+        جميع الحقوق محفوظة لمدارس منارات الرياض
+      </p>
+    </div>
+  </footer>
+
+  <!-- نافذة دخول المعلمة / المشرفة بالرمز السري -->
+  <div id="pin-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4 fade-in text-center">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-[#1B1B6B]/10 text-[#1B1B6B] flex items-center justify-center text-2xl">🔐</div>
+      <h3 class="text-xl font-black text-[#1B1B6B]">دخول المعلمة / المشرفة</h3>
+      <p class="text-xs font-bold text-slate-500">أدخلي الرمز السري الخاص بك لفتح صلاحيات التعديل</p>
+      <form onsubmit="submitPinLogin(event)" class="space-y-4">
+        <input id="pin-input" type="password" inputmode="numeric" required placeholder="أدخلي الرمز السري..." class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-[#5E5CE6] bg-[#F8F9FC] text-center font-black text-lg tracking-widest outline-none" />
+        <div id="pin-error" class="hidden text-xs font-bold text-rose-600">الرمز السري غير صحيح، يرجى التأكد والمحاولة مرة أخرى.</div>
+        <div class="flex gap-2">
+          <button type="submit" class="flex-1 py-3 rounded-2xl bg-[#5E5CE6] hover:bg-indigo-600 text-white font-black text-sm cursor-pointer">دخول</button>
+          <button type="button" onclick="closePinModal()" class="px-5 py-3 rounded-2xl bg-slate-100 text-slate-700 font-bold text-sm cursor-pointer">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة إضافة / تعديل طالبة -->
+  <div id="student-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-5 fade-in">
+      <div class="flex items-center justify-between">
+        <h3 id="modal-title" class="text-xl font-black text-[#1B1B6B]">إضافة طالبة جديدة</h3>
+        <button onclick="closeStudentModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-black cursor-pointer">×</button>
+      </div>
+      <form onsubmit="submitStudentForm(event)" class="space-y-4">
+        <div>
+          <label for="form-name" class="block text-xs font-black text-[#1B1B6B] mb-1">اسم الطالبة</label>
+          <input id="form-name" required placeholder="مثال: سارة عبدالله العتيبي" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-[#F8F9FC] text-sm font-bold outline-none focus:border-[#5E5CE6]" />
+        </div>
+        <div>
+          <label for="form-class-full" class="block text-xs font-black text-[#1B1B6B] mb-1">الفصل الدراسي</label>
+          <select id="form-class-full" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-[#F8F9FC] text-sm font-bold outline-none focus:border-[#5E5CE6]"></select>
+        </div>
+        <div class="flex gap-2 pt-2">
+          <button type="submit" class="flex-1 py-3 rounded-2xl bg-[#5E5CE6] hover:bg-indigo-600 text-white font-black text-sm shadow cursor-pointer">حفظ</button>
+          <button type="button" onclick="closeStudentModal()" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm cursor-pointer">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة إضافة مهارة جديدة -->
+  <div id="skill-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 fade-in">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-black text-[#1B1B6B]">إضافة مهارة جديدة</h3>
+        <button onclick="closeSkillModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-black cursor-pointer">×</button>
+      </div>
+      <form onsubmit="submitAddSkill(event)" class="space-y-3">
+        <div>
+          <label for="new-skill-title" class="block text-xs font-black text-[#1B1B6B] mb-1">اسم المهارة</label>
+          <input id="new-skill-title" required placeholder="مثال: التاء المربوطة والمفتوحة" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-[#F8F9FC] text-sm font-bold outline-none focus:border-[#5E5CE6]" />
+        </div>
+        <div>
+          <label for="new-skill-desc" class="block text-xs font-black text-[#1B1B6B] mb-1">وصف مختصر (اختياري)</label>
+          <input id="new-skill-desc" placeholder="توضيح المهارة المستهدفة..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-[#F8F9FC] text-sm font-bold outline-none focus:border-[#5E5CE6]" />
+        </div>
+        <div class="flex gap-2 pt-2">
+          <button type="submit" class="flex-1 py-2.5 rounded-2xl bg-[#1B1B6B] text-white font-black text-sm cursor-pointer">إضافة المهارة</button>
+          <button type="button" onclick="closeSkillModal()" class="px-5 py-2.5 rounded-2xl bg-slate-100 text-slate-700 font-bold text-sm cursor-pointer">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة تأكيد مخصصة (بديل confirm) -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4 text-center fade-in">
+      <div class="text-4xl">⚠️</div>
+      <h3 id="confirm-title" class="text-lg font-black text-[#1B1B6B]">تأكيد العملية</h3>
+      <p id="confirm-text" class="text-sm text-slate-600 font-semibold"></p>
+      <div class="flex gap-2 pt-2">
+        <button id="confirm-yes-btn" class="flex-1 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-black text-sm cursor-pointer">نعم، متابعة</button>
+        <button onclick="closeConfirmModal()" class="flex-1 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm cursor-pointer">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== مفتاح التخزين الدائم ====================
+    const STORAGE_KEY = 'manarat_itqan_final_v2';
+
+    // ==================== القائمة المعتمدة لجميع الفصول الـ 17 ====================
+    const ALL_CLASSES = [
+      'أولى أ', 'أولى ب', 'أولى ج', 'أولى 1', 'أولى 2', 'أولى 3',
+      'ثاني أ', 'ثاني ب', 'ثاني 1', 'ثاني 2', 'ثاني 3',
+      'ثالث أ', 'ثالث ب', 'ثالث ج', 'ثالث 1', 'ثالث 2', 'ثالث 3'
+    ];
+
+    // ==================== الحسابات والرموز السرية المعتمدة ====================
+    const STAFF_ACCOUNTS = [
+      { pin: '110011', name: 'ناضا القحطاني', role: 'supervisor', classes: ALL_CLASSES },
+      { pin: '1001', name: 'نوال القحطاني', role: 'teacher', classes: ['أولى أ', 'أولى ب'] },
+      { pin: '1002', name: 'منى العتيبي', role: 'teacher', classes: ['ثاني أ', 'ثاني ب'] },
+      { pin: '1003', name: 'سارة العمري', role: 'teacher', classes: ['أولى ج', 'ثالث ب'] },
+      { pin: '1004', name: 'بشاير العجمي', role: 'teacher', classes: ['ثالث أ', 'ثالث ج'] },
+      { pin: '1005', name: 'رهام الطويل', role: 'teacher', classes: ['أولى 1', 'أولى 3'] },
+      { pin: '1006', name: 'دلال الشمري', role: 'teacher', classes: ['أولى 2', 'ثاني 1'] },
+      { pin: '1007', name: 'فريدة القحطاني', role: 'teacher', classes: ['ثاني 2', 'ثاني 3'] },
+      { pin: '1008', name: 'هيا القحطاني', role: 'teacher', classes: ['ثالث 1', 'ثالث 3'] },
+      { pin: '1009', name: 'أمجاد البصير', role: 'teacher', classes: ['ثالث 2'] }
+    ];
+
+    function getTeacherNameForClass(cls) {
+      const t = STAFF_ACCOUNTS.find(a => a.role === 'teacher' && a.classes.includes(cls));
+      return t ? `أ. ${t.name}` : 'غير مسند';
+    }
+
+    // ==================== المهارات الافتراضية ====================
+    function createDefaultSkills() {
+      return {
+        loghati: [
+          { id: 'l1', title: 'الحروف والكلمات', desc: 'التعرف على الحروف وأصواتها وتحليل الكلمات', status: 'قيد التدريب' },
+          { id: 'l2', title: 'القراءة', desc: 'قراءة المقاطع والكلمات والجمل بطلاقة', status: 'قيد التدريب' },
+          { id: 'l3', title: 'الفهم القرائي', desc: 'فهم النصوص القصيرة وتحديد الأحداث', status: 'قيد التدريب' },
+          { id: 'l4', title: 'الإملاء', desc: 'كتابة الحروف والكلمات المقررة', status: 'قيد التدريب' },
+          { id: 'l5', title: 'التراكيب والأساليب', desc: 'تكوين الجمل وترتيب الكلمات', status: 'قيد التدريب' },
+          { id: 'l6', title: 'الكتابة والتعبير', desc: 'التعبير عن الصور بجمل بسيطة', status: 'قيد التدريب' }
+        ],
+        quran: [
+          { id: 'q1', title: 'الحفظ', desc: 'حفظ السور والآيات المقررة', status: 'قيد التدريب' },
+          { id: 'q2', title: 'التسميع', desc: 'تسميع الآيات بثقة وتسلسل صحيح', status: 'قيد التدريب' },
+          { id: 'q3', title: 'صحة التلاوة', desc: 'تلاوة الآيات بصورة صحيحة', status: 'قيد التدريب' },
+          { id: 'q4', title: 'مخارج الحروف', desc: 'تطبيق المخارج الصحيحة للحروف', status: 'قيد التدريب' },
+          { id: 'q5', title: 'أحكام التجويد', desc: 'مراعاة أحكام التجويد المناسبة للمرحلة', status: 'قيد التدريب' }
+        ]
+      };
+    }
+
+    // ==================== حالة التطبيق ====================
+    let students = loadStudents();
+    let currentUser = null; // null = وضع الأمهات (قراءة فقط)
+    let selectedStudentId = null;
+    let classFilter = 'الكل';
+    let modalMode = 'add';
+    let addSkillSubject = 'loghati';
+    let confirmCallback = null;
+
+    function loadStudents() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {}
+      return [];
+    }
+
+    function persist() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(students));
+      } catch (e) {}
+    }
+
+    function showToast(msg, isWarning = false) {
+      const toast = document.getElementById('toast');
+      const inner = document.getElementById('toast-inner');
+      document.getElementById('toast-text').textContent = msg;
+      inner.className = `px-5 py-3 rounded-2xl shadow-xl font-bold text-sm text-white flex items-center gap-2 ${
+        isWarning ? 'bg-amber-600' : 'bg-emerald-600'
+      }`;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
+    }
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    // ==================== التحقق من الصلاحيات ====================
+    function isStaff() { return currentUser !== null; }
+    function isSupervisor() { return currentUser && currentUser.role === 'supervisor'; }
+
+    function allowedClasses() {
+      if (!currentUser) return ALL_CLASSES;
+      return currentUser.classes;
+    }
+
+    function handleAuthButtonClick() {
+      if (isStaff()) {
+        logoutStaff();
+      } else {
+        document.getElementById('pin-input').value = '';
+        document.getElementById('pin-error').classList.add('hidden');
+        document.getElementById('pin-modal').classList.remove('hidden');
+        setTimeout(() => document.getElementById('pin-input').focus(), 100);
+      }
+    }
+
+    function closePinModal() {
+      document.getElementById('pin-modal').classList.add('hidden');
+    }
+
+    function submitPinLogin(e) {
+      e.preventDefault();
+      const pin = document.getElementById('pin-input').value.trim();
+      const acc = STAFF_ACCOUNTS.find(a => a.pin === pin);
+      if (!acc) {
+        document.getElementById('pin-error').classList.remove('hidden');
+        return;
+      }
+      currentUser = acc;
+      closePinModal();
+      classFilter = 'الكل';
+      applyRoleUI();
+      showToast(`أهلاً بك أ. ${acc.name} ✨`);
+      switchMainTab('search');
+    }
+
+    function logoutStaff() {
+      currentUser = null;
+      classFilter = 'الكل';
+      applyRoleUI();
+      showToast('تم تسجيل الخروج والعودة لوضع الأمهات');
+      switchMainTab('search');
+    }
+
+    function applyRoleUI() {
+      const authBtn = document.getElementById('auth-btn');
+      const banner = document.getElementById('mode-banner');
+      const bannerText = document.getElementById('mode-banner-text');
+      const logoutBtn = document.getElementById('logout-btn');
+      const btnAdd = document.getElementById('btn-add-student');
+      const navReports = document.getElementById('nav-reports');
+      const navSettings = document.getElementById('nav-settings');
+
+      if (!currentUser) {
+        authBtn.textContent = '🔐 دخول المعلمة / المشرفة';
+        banner.className = 'no-print bg-emerald-50 border-t border-emerald-200 px-4 py-1.5';
+        bannerText.className = 'text-emerald-800';
+        bannerText.textContent = '👁️ وضع الأمهات وولي الأمر (عرض وبحث وطباعة فقط — لا يمكن التعديل أو الحذف)';
+        logoutBtn.classList.add('hidden');
+        btnAdd.classList.add('hidden');
+        navReports.classList.add('hidden');
+        navSettings.classList.add('hidden');
+      } else {
+        authBtn.textContent = `👤 ${currentUser.name}`;
+        banner.className = 'no-print bg-indigo-50 border-t border-indigo-200 px-4 py-1.5';
+        bannerText.className = 'text-[#1B1B6B]';
+        const roleLabel = currentUser.role === 'supervisor' ? 'المشرفة (صلاحية كاملة على جميع الفصول الـ 17)' : `معلمة (الفصول: ${currentUser.classes.join('، ')})`;
+        bannerText.textContent = `✅ وضع الإدارة: أ. ${currentUser.name} — ${roleLabel}`;
+        logoutBtn.classList.remove('hidden');
+        btnAdd.classList.remove('hidden');
+        navReports.classList.remove('hidden');
+        if (isSupervisor()) navSettings.classList.remove('hidden');
+        else navSettings.classList.add('hidden');
+      }
+
+      populateClassDropdowns();
+      renderStudentList();
+    }
+
+    function populateClassDropdowns() {
+      const classes = allowedClasses();
+      const filterSel = document.getElementById('class-filter-select');
+      filterSel.innerHTML = `<option value="الكل">الكل (${classes.length} فصل)</option>` +
+        classes.map(c => `<option value="${c}">${c}</option>`).join('');
+      filterSel.value = classFilter;
+
+      const formSel = document.getElementById('form-class-full');
+      if (formSel) {
+        formSel.innerHTML = classes.map(c => `<option value="${c}">${c}</option>`).join('');
+      }
+    }
+
+    // ==================== حساب الإتقان ====================
+    function pointsFor(status) {
+      if (status === 'متقنة') return 100;
+      if (status === 'قيد التدريب') return 70;
+      return 40;
+    }
+
+    function subjectMastery(st, subj) {
+      const list = st[subj] || [];
+      if (list.length === 0) return 0;
+      return Math.round(list.reduce((acc, sk) => acc + pointsFor(sk.status), 0) / list.length);
+    }
+
+    function overallMastery(st) {
+      return Math.round((subjectMastery(st, 'loghati') + subjectMastery(st, 'quran')) / 2);
+    }
+
+    function statusBadge(status) {
+      if (status === 'متقنة') return 'bg-emerald-100 text-emerald-800 border-emerald-300';
+      if (status === 'قيد التدريب') return 'bg-amber-100 text-amber-800 border-amber-300';
+      return 'bg-rose-100 text-rose-800 border-rose-300';
+    }
+
+    function masteryColor(pct) {
+      if (pct >= 85) return 'bg-emerald-100 text-emerald-800 border-emerald-200';
+      if (pct >= 75) return 'bg-amber-100 text-amber-800 border-amber-200';
+      return 'bg-rose-100 text-rose-800 border-rose-200';
+    }
+
+    // ==================== التنقل بين التبويبات ====================
+    function switchMainTab(tabId) {
+      document.querySelectorAll('.main-view').forEach(el => el.classList.add('hidden'));
+      document.getElementById('view-profile').classList.add('hidden');
+      document.getElementById(`tab-view-${tabId}`).classList.remove('hidden');
+
+      document.querySelectorAll('.main-tab').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.classList.add('bg-[#1B1B6B]', 'text-white', 'shadow-sm');
+          btn.classList.remove('bg-white', 'text-slate-700');
+        } else {
+          btn.classList.remove('bg-[#1B1B6B]', 'text-white', 'shadow-sm');
+          btn.classList.add('bg-white', 'text-slate-700');
+        }
+      });
+
+      if (tabId === 'search') renderStudentList();
+      if (tabId === 'reports') renderGroupReport();
+      if (tabId === 'settings') renderClassesManagement();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function backToSearch() { switchMainTab('search'); }
+    function setClassFilter(f) { classFilter = f; renderStudentList(); }
+
+    // ==================== عرض بطاقات الطالبات ====================
+    function renderStudentList() {
+      const q = (document.getElementById('search-input').value || '').trim().toLowerCase();
+      const grid = document.getElementById('students-grid');
+      const noRes = document.getElementById('no-results');
+      const noResIcon = document.getElementById('no-results-icon');
+      const noResTitle = document.getElementById('no-results-title');
+      const noResDesc = document.getElementById('no-results-desc');
+      const allowed = allowedClasses();
+
+      // في وضع الأمهات وولي الأمر: إخفاء جميع الأسماء تماماً حتى تكتب الأم حرفين على الأقل
+      if (!isStaff() && q.length < 2) {
+        grid.innerHTML = '';
+        noResIcon.textContent = '🔎';
+        noResTitle.textContent = 'يرجى كتابة اسم الطالبة في خانة البحث أعلاه';
+        noResDesc.textContent = 'لعرض تقريرها ومستوى إتقانها، اكتبي حرفين على الأقل من اسم الطالبة (ويمكنك اختيار الفصل لتحديد البحث).';
+        noRes.classList.remove('hidden');
+        return;
+      }
+
+      const filtered = students.filter(st => {
+        if (!allowed.includes(st.classFull)) return false;
+        const okClass = classFilter === 'الكل' || st.classFull === classFilter;
+        const okQuery = !q || st.name.toLowerCase().includes(q) || (st.teacher || '').toLowerCase().includes(q);
+        return okClass && okQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        if (!isStaff()) {
+          noResIcon.textContent = '🔍';
+          noResTitle.textContent = 'لم يتم العثور على طالبة مطابقة لبحثك';
+          noResDesc.textContent = 'تأكدي من كتابة اسم الطالبة بشكل صحيح أو جرّبي تغيير اختيار الفصل.';
+        } else {
+          noResIcon.textContent = '📋';
+          noResTitle.textContent = 'لا توجد طالبات مسجلات حالياً';
+          noResDesc.textContent = 'يمكنك الضغط على «إضافة طالبة جديدة» لبدء التسجيل.';
+        }
+        noRes.classList.remove('hidden');
+        return;
+      }
+
+      noRes.classList.add('hidden');
+      grid.innerHTML = filtered.map(st => {
+        // في وضع الأمهات وولي الأمر: إظهار اسم الطالبة فقط مع زر عرض التفاصيل حفاظاً على الخصوصية
+        if (!isStaff()) {
+          return `
+            <button onclick="openProfile('${st.id}')" class="text-right bg-white hover:bg-indigo-50/50 rounded-2xl px-5 py-4 border border-slate-200 hover:border-[#5E5CE6] shadow-sm hover:shadow-md transition flex items-center justify-between gap-3 cursor-pointer group">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-[#5E5CE6]/10 text-[#5E5CE6] flex items-center justify-center text-xl flex-shrink-0">👧</div>
+                <h3 class="text-lg font-black text-[#1B1B6B] group-hover:text-[#5E5CE6] transition">${escapeHtml(st.name)}</h3>
+              </div>
+              <span class="px-3 py-1.5 rounded-xl bg-[#F8F9FC] group-hover:bg-[#5E5CE6] text-[#5E5CE6] group-hover:text-white border border-[#5E5CE6]/20 text-xs font-black whitespace-nowrap transition">
+                عرض التفاصيل ←
+              </span>
+            </button>
+          `;
+        }
+
+        // في وضع المعلمة أو المشرفة: إظهار البطاقة الكاملة مع النسبة وشريط التقدم والفصل والمعلمة
+        const pct = overallMastery(st);
+        return `
+          <button onclick="openProfile('${st.id}')" class="text-right bg-white hover:bg-indigo-50/40 rounded-3xl p-5 border border-slate-200 hover:border-[#5E5CE6] shadow-sm hover:shadow-md transition flex flex-col gap-4 cursor-pointer group">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-[#5E5CE6]/10 text-[#5E5CE6] flex items-center justify-center text-2xl">👧</div>
+                <div>
+                  <h3 class="text-lg font-black text-[#1B1B6B] group-hover:text-[#5E5CE6] transition">${escapeHtml(st.name)}</h3>
+                  <p class="text-xs font-bold text-slate-500">الفصل: ${escapeHtml(st.classFull)}</p>
+                  <p class="text-[11px] font-semibold text-slate-400">${escapeHtml(st.teacher || getTeacherNameForClass(st.classFull))}</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-xl border text-xs font-black ${masteryColor(pct)}">${pct}%</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full bg-[#5E5CE6] rounded-full" style="width:${pct}%"></div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // ==================== ملف الطالبة ====================
+    function getSelected() { return students.find(s => s.id === selectedStudentId); }
+
+    function openProfile(id) {
+      selectedStudentId = id;
+      document.querySelectorAll('.main-view').forEach(el => el.classList.add('hidden'));
+      document.getElementById('view-profile').classList.remove('hidden');
+      renderProfile();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderProfile() {
+      const st = getSelected();
+      if (!st) return backToSearch();
+
+      const staff = isStaff();
+      document.getElementById('btn-edit-student').classList.toggle('hidden', !staff);
+      document.getElementById('btn-delete-student').classList.toggle('hidden', !staff);
+      document.getElementById('btn-add-loghati-skill').classList.toggle('hidden', !staff);
+      document.getElementById('btn-add-quran-skill').classList.toggle('hidden', !staff);
+      document.getElementById('scores-editor').classList.toggle('hidden', !staff);
+      document.getElementById('btn-save-notes').classList.toggle('hidden', !staff);
+      document.querySelectorAll('.staff-only-hint').forEach(el => el.classList.toggle('hidden', !staff));
+
+      document.getElementById('teacher-notes').readOnly = !staff;
+      document.getElementById('home-recommendations').readOnly = !staff;
+
+      const overall = overallMastery(st);
+      const lPct = subjectMastery(st, 'loghati');
+      const qPct = subjectMastery(st, 'quran');
+
+      document.getElementById('profile-header').innerHTML = `
+        <div class="flex items-center gap-4">
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#1B1B6B] to-[#5E5CE6] text-white flex items-center justify-center text-3xl shadow">👧</div>
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-black text-[#1B1B6B]">${escapeHtml(st.name)}</h2>
+            <p class="text-sm font-bold text-slate-600">الفصل: ${escapeHtml(st.classFull)}</p>
+            <p class="text-xs font-bold text-[#5E5CE6]">المعلمة: ${escapeHtml(st.teacher || getTeacherNameForClass(st.classFull))}</p>
+          </div>
+        </div>
+        <div class="px-5 py-3 rounded-2xl border text-center ${masteryColor(overall)}">
+          <div class="text-[11px] font-bold">نسبة الإتقان الإجمالية</div>
+          <div class="text-3xl font-black leading-tight">${overall}%</div>
+        </div>
+      `;
+
+      document.getElementById('loghati-summary-badge').textContent = `إتقان لغتي: ${lPct}%`;
+      document.getElementById('quran-summary-badge').textContent = `إتقان القرآن: ${qPct}%`;
+
+      const renderSkills = (subj) => (st[subj] || []).map(sk => `
+        <div class="p-3.5 rounded-2xl bg-[#F8F9FC] border border-slate-200 flex items-center justify-between gap-2">
+          <div>
+            <div class="font-black text-[#1B1B6B] text-sm">${escapeHtml(sk.title)}</div>
+            <div class="text-xs text-slate-500 font-semibold">${escapeHtml(sk.desc || '')}</div>
+          </div>
+          ${staff
+            ? `<button onclick="cycleSkill('${subj}', '${sk.id}')" class="px-3 py-1.5 rounded-xl border text-xs font-black whitespace-nowrap cursor-pointer transition ${statusBadge(sk.status)}">${escapeHtml(sk.status)}</button>`
+            : `<span class="px-3 py-1.5 rounded-xl border text-xs font-black whitespace-nowrap ${statusBadge(sk.status)}">${escapeHtml(sk.status)}</span>`
+          }
+        </div>
+      `).join('');
+
+      document.getElementById('loghati-skills-container').innerHTML = renderSkills('loghati');
+      document.getElementById('quran-skills-container').innerHTML = renderSkills('quran');
+
+      const scores = st.scores || [0, 0, 0];
+      document.getElementById('score-1').value = scores[0];
+      document.getElementById('score-2').value = scores[1];
+      document.getElementById('score-3').value = scores[2];
+      renderProgressChart(scores);
+
+      document.getElementById('teacher-notes').value = st.notes || '';
+      document.getElementById('home-recommendations').value = st.recommendations || '';
+    }
+
+    function renderProgressChart(scores) {
+      const labels = ['التقييم الأول', 'التقييم الثاني', 'التقييم الثالث'];
+      const colors = ['#94A3B8', '#5E5CE6', '#16A34A'];
+      document.getElementById('progress-chart').innerHTML = scores.map((v, i) => {
+        const val = Math.max(0, Math.min(100, Number(v) || 0));
+        return `
+          <div class="flex flex-col items-center h-full justify-end gap-2">
+            <div class="text-sm font-black text-[#1B1B6B]">${val}%</div>
+            <div class="w-14 sm:w-20 rounded-t-2xl transition-all duration-300 shadow-sm" style="height:${Math.max(val, 4)}%; background:${colors[i]}"></div>
+            <div class="text-xs sm:text-sm font-bold text-[#1B1B6B]">${labels[i]}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function cycleSkill(subj, skillId) {
+      if (!isStaff()) return;
+      const st = getSelected();
+      const sk = (st[subj] || []).find(x => x.id === skillId);
+      if (!sk) return;
+      sk.status = sk.status === 'متقنة' ? 'تحتاج تعزيز' : sk.status === 'تحتاج تعزيز' ? 'قيد التدريب' : 'متقنة';
+      persist();
+      renderProfile();
+      showToast(`تم تحديث «${sk.title}» إلى: ${sk.status}`);
+    }
+
+    function updateAssessmentScore(idx, val) {
+      if (!isStaff()) return;
+      const st = getSelected();
+      st.scores[idx] = Math.max(0, Math.min(100, Number(val) || 0));
+      persist();
+      renderProgressChart(st.scores);
+    }
+
+    function autoSaveNotes() {
+      if (!isStaff()) return;
+      const st = getSelected();
+      st.notes = document.getElementById('teacher-notes').value;
+      st.recommendations = document.getElementById('home-recommendations').value;
+      persist();
+    }
+
+    function saveNotesManually() {
+      autoSaveNotes();
+      showToast('تم حفظ الملاحظات والتوصيات المنزلية');
+    }
+
+    // ==================== إضافة / تعديل / حذف طالبة ====================
+    function openAddModal() {
+      if (!isStaff()) return;
+      modalMode = 'add';
+      document.getElementById('modal-title').textContent = 'إضافة طالبة جديدة';
+      document.getElementById('form-name').value = '';
+      populateClassDropdowns();
+      document.getElementById('student-modal').classList.remove('hidden');
+    }
+
+    function openEditModal() {
+      if (!isStaff()) return;
+      const st = getSelected();
+      if (!st) return;
+      modalMode = 'edit';
+      document.getElementById('modal-title').textContent = 'تعديل بيانات الطالبة';
+      document.getElementById('form-name').value = st.name;
+      populateClassDropdowns();
+      document.getElementById('form-class-full').value = st.classFull;
+      document.getElementById('student-modal').classList.remove('hidden');
+    }
+
+    function closeStudentModal() { document.getElementById('student-modal').classList.add('hidden'); }
+
+    function submitStudentForm(e) {
+      e.preventDefault();
+      if (!isStaff()) return;
+      const name = document.getElementById('form-name').value.trim();
+      const classFull = document.getElementById('form-class-full').value;
+      const teacher = getTeacherNameForClass(classFull);
+      if (!name) return;
+
+      if (modalMode === 'add') {
+        const skills = createDefaultSkills();
+        const newSt = {
+          id: 'st-' + Date.now(),
+          name,
+          classFull,
+          teacher,
+          loghati: skills.loghati,
+          quran: skills.quran,
+          scores: [0, 0, 0],
+          notes: '',
+          recommendations: ''
+        };
+        students.unshift(newSt);
+        persist();
+        closeStudentModal();
+        showToast(`تمت إضافة «${name}» إلى فصل ${classFull}`);
+        openProfile(newSt.id);
+      } else {
+        const st = getSelected();
+        st.name = name;
+        st.classFull = classFull;
+        st.teacher = teacher;
+        persist();
+        closeStudentModal();
+        renderProfile();
+        showToast('تم تحديث بيانات الطالبة');
+      }
+    }
+
+    function openAddSkillModal(subj) {
+      if (!isStaff()) return;
+      addSkillSubject = subj;
+      document.getElementById('new-skill-title').value = '';
+      document.getElementById('new-skill-desc').value = '';
+      document.getElementById('skill-modal').classList.remove('hidden');
+    }
+    function closeSkillModal() { document.getElementById('skill-modal').classList.add('hidden'); }
+
+    function submitAddSkill(e) {
+      e.preventDefault();
+      const st = getSelected();
+      const title = document.getElementById('new-skill-title').value.trim();
+      const desc = document.getElementById('new-skill-desc').value.trim();
+      if (!title || !st) return;
+      st[addSkillSubject].push({ id: 'sk-' + Date.now(), title, desc, status: 'قيد التدريب' });
+      persist();
+      closeSkillModal();
+      renderProfile();
+      showToast('تمت إضافة المهارة الجديدة بنجاح');
+    }
+
+    function openConfirm(title, text, onYes) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-text').textContent = text;
+      confirmCallback = onYes;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+    function closeConfirmModal() { document.getElementById('confirm-modal').classList.add('hidden'); confirmCallback = null; }
+    document.getElementById('confirm-yes-btn').onclick = () => { if (confirmCallback) confirmCallback(); closeConfirmModal(); };
+
+    function askDeleteStudent() {
+      const st = getSelected();
+      if (!st) return;
+      openConfirm('حذف الطالبة', `هل أنتِ متأكدة من حذف ملف «${st.name}» نهائياً؟`, () => {
+        students = students.filter(s => s.id !== st.id);
+        persist();
+        showToast(`تم حذف ملف «${st.name}»`, true);
+        backToSearch();
+      });
+    }
+
+    // ==================== التقارير الجماعية ====================
+    function renderGroupReport() {
+      const allowed = allowedClasses();
+      const scoped = students.filter(s => allowed.includes(s.classFull));
+      const total = scoped.length;
+      const avg = total ? Math.round(scoped.reduce((a, s) => a + overallMastery(s), 0) / total) : 0;
+      const masteredCount = scoped.reduce((acc, s) => acc + [...s.loghati, ...s.quran].filter(sk => sk.status === 'متقنة').length, 0);
+      const needSupport = scoped.filter(s => overallMastery(s) < 80);
+
+      document.getElementById('kpi-grid').innerHTML = `
+        <div class="print-card bg-white rounded-3xl p-5 border border-slate-200 shadow-sm">
+          <div class="text-xs font-bold text-slate-500">إجمالي الطالبات</div>
+          <div class="text-3xl font-black text-[#1B1B6B] mt-1">${total}</div>
+        </div>
+        <div class="print-card bg-white rounded-3xl p-5 border border-slate-200 shadow-sm">
+          <div class="text-xs font-bold text-slate-500">متوسط الإتقان العام</div>
+          <div class="text-3xl font-black text-[#5E5CE6] mt-1">${avg}%</div>
+        </div>
+        <div class="print-card bg-white rounded-3xl p-5 border border-slate-200 shadow-sm">
+          <div class="text-xs font-bold text-slate-500">المهارات المتقنة</div>
+          <div class="text-3xl font-black text-emerald-600 mt-1">${masteredCount}</div>
+        </div>
+        <div class="print-card bg-white rounded-3xl p-5 border border-slate-200 shadow-sm">
+          <div class="text-xs font-bold text-slate-500">طالبات يحتجن إلى دعم</div>
+          <div class="text-3xl font-black text-rose-600 mt-1">${needSupport.length}</div>
+        </div>
+      `;
+
+      document.getElementById('support-list').innerHTML = needSupport.length
+        ? needSupport.map(s => `
+            <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="font-black text-[#1B1B6B]">${escapeHtml(s.name)}</div>
+                <div class="text-xs font-bold text-slate-600">الفصل: ${s.classFull} • نسبة الإتقان: ${overallMastery(s)}%</div>
+              </div>
+              <button onclick="openProfile('${s.id}')" class="no-print px-4 py-2 rounded-xl bg-[#1B1B6B] text-white text-xs font-black cursor-pointer">عرض الملف</button>
+            </div>
+          `).join('')
+        : '<div class="p-4 rounded-2xl bg-emerald-50 text-emerald-800 font-bold text-sm">لا توجد طالبات مسجلات تحت نسبة 80% حالياً.</div>';
+    }
+
+    function renderClassesManagement() {
+      document.getElementById('classes-management-grid').innerHTML = ALL_CLASSES.map(cls => {
+        const count = students.filter(s => s.classFull === cls).length;
+        return `
+          <div class="p-4 rounded-2xl bg-[#F8F9FC] border border-slate-200 flex items-center justify-between">
+            <div>
+              <div class="font-black text-[#1B1B6B]">${cls}</div>
+              <div class="text-xs font-bold text-slate-500">${getTeacherNameForClass(cls)}</div>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-white border text-xs font-black text-[#5E5CE6]">${count} طالبة</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function exportToCSV() {
+      const allowed = allowedClasses();
+      const scoped = students.filter(s => allowed.includes(s.classFull));
+      const header = ['الاسم', 'الفصل', 'المعلمة', 'نسبة لغتي %', 'نسبة القرآن %', 'المتوسط العام %'];
+      const rows = scoped.map(s => [
+        s.name, s.classFull, s.teacher || getTeacherNameForClass(s.classFull),
+        subjectMastery(s, 'loghati'), subjectMastery(s, 'quran'), overallMastery(s)
+      ]);
+      const csv = '\uFEFF' + [header, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'تقرير_رحلتي_نحو_الإتقان.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('تم تصدير ملف CSV (Excel)');
+    }
+
+    // ==================== النسخ الاحتياطي ====================
+    function downloadBackupJSON() {
+      const blob = new Blob([JSON.stringify(students, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'نسخة_احتياطية_رحلتي_نحو_الإتقان.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('تم تحميل النسخة الاحتياطية');
+    }
+
+    function restoreBackupJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (!Array.isArray(data)) throw new Error('invalid');
+          students = data;
+          persist();
+          renderStudentList();
+          showToast('تمت استعادة النسخة الاحتياطية بنجاح');
+        } catch (err) {
+          showToast('ملف النسخة الاحتياطية غير صالح', true);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function askClearAll() {
+      openConfirm('تفريغ جميع الطالبات', 'هل أنتِ متأكدة من حذف جميع بيانات الطالبات المسجلات؟ يفضل تحميل نسخة احتياطية أولاً.', () => {
+        students = [];
+        persist();
+        renderStudentList();
+        renderClassesManagement();
+        showToast('تم تفريغ القائمة بنجاح', true);
+      });
+    }
+
+    // ==================== التشغيل الأولي ====================
+    applyRoleUI();
+  </script>
+</body>
+</html>
